@@ -1,7 +1,8 @@
 <html>
 <head>
-	<script src="js/jquery-4.1.0.min.js"></script>
-		<script type="text/javascript">
+	<script src="js/aes.js"></script>
+	<script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
+	<script type="text/javascript">
 		async function deriveKey(seed, salt, usage) {
 		  const keyMaterial = await crypto.subtle.importKey(
 			"raw",
@@ -80,6 +81,17 @@
 				alert("Decryption failed: wrong seed or invalid text.");
 			  }
 			});
+			
+			$("#migrateBtn").on("click", async function () {
+			  try {
+				const decrypted = CryptoJS.AES.decrypt($("#to").val(), $("#seed").val()).toString(CryptoJS.enc.Utf8);
+				$("#decrypted").val(decrypted);
+				const encrypted = await encrypt(decrypted, $("#seed").val());
+				$("#encrypted").val(encrypted);
+			  } catch (err) {
+				alert("Decryption failed: wrong seed or invalid text.");
+			  }
+			});
 		});
 		
 	</script>
@@ -89,11 +101,12 @@
 	Seed: <input type="text" id="seed"/>
 	<br/><br/>
 	<textarea id="from" rows="10"></textarea>
-	<button id="encryptBtn" type="button">Encrypt</button>
+	<button id="encryptBtn" type="button">Encrypt</button>	
 	<textarea id="encrypted" rows="10"></textarea>
 	<p></p>
 	<textarea id="to" rows="10"></textarea>
-	<button id="decryptBtn" type="button">Decrypt</button>
+	<button id="decryptBtn" type="button">Decrypt</button>	
 	<textarea id="decrypted" rows="10"></textarea>
+	<button id="migrateBtn" type="button">Migrate</button>
 </body>
 </html>
