@@ -1,17 +1,85 @@
 <html>
 <head>
-	<script src="js/aes.js"></script>
-	<script src="js/jquery-3.3.1.min.js"></script>
-	<script type="text/javascript">
+	<script src="js/jquery-4.1.0.min.js"></script>
+		<script type="text/javascript">
+		async function deriveKey(seed, salt, usage) {
+		  const keyMaterial = await crypto.subtle.importKey(
+			"raw",
+			new TextEncoder().encode(seed),
+			"PBKDF2",
+			false,
+			["deriveKey"]
+		  );
+
+		  return crypto.subtle.deriveKey(
+			{ name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" },
+			keyMaterial,
+			{ name: "AES-GCM", length: 256 },
+			false,
+			[usage]
+		  );
+		}
+
+		async function encrypt(text, seed) {
+		  const salt = crypto.getRandomValues(new Uint8Array(16));
+		  const iv = crypto.getRandomValues(new Uint8Array(12));
+		  const key = await deriveKey(seed, salt, "encrypt");
+
+		  const ciphertext = await crypto.subtle.encrypt(
+			{ name: "AES-GCM", iv },
+			key,
+			new TextEncoder().encode(text)
+		  );
+
+		  // Combine salt (16B) + iv (12B) + ciphertext into one Base64 string
+		  const combined = new Uint8Array(salt.length + iv.length + ciphertext.byteLength);
+		  combined.set(salt, 0);
+		  combined.set(iv, salt.length);
+		  combined.set(new Uint8Array(ciphertext), salt.length + iv.length);
+
+		  let binary = "";
+		  for (let i = 0; i < combined.length; i++) {
+			binary += String.fromCharCode(combined[i]);
+		  }
+		  return btoa(binary);
+		}
+
+		async function decrypt(text, seed) {
+		  const binary = atob(text);
+		  const combined = new Uint8Array(binary.length);
+		  for (let i = 0; i < binary.length; i++) {
+			combined[i] = binary.charCodeAt(i);
+		  }
+
+		  const salt = combined.slice(0, 16);
+		  const iv = combined.slice(16, 28);
+		  const ciphertext = combined.slice(28);
+		  const key = await deriveKey(seed, salt, "decrypt");
+
+		  const decrypted = await crypto.subtle.decrypt(
+			{ name: "AES-GCM", iv },
+			key,
+			ciphertext
+		  );
+
+		  return new TextDecoder().decode(decrypted);
+		}
+	
+	
 		$(function(){	
-			$("#encryptBtn").click(function(){
-				$("#encrypted").val(CryptoJS.AES.encrypt($("#from").val(), $("#seed").val()));
+			$("#encryptBtn").on("click", async function () {
+			  const encrypted = await encrypt($("#from").val(), $("#seed").val());
+			  $("#encrypted").val(encrypted);
 			});
 			
-			$("#decryptBtn").click(function(){
-				$("#decrypted").val(CryptoJS.AES.decrypt($("#to").val(), $("#seed").val()).toString(CryptoJS.enc.Utf8));
+			$("#decryptBtn").on("click", async function () {
+			  try {
+				const decrypted = await decrypt($("#to").val(), $("#seed").val());
+				$("#decrypted").val(decrypted);
+			  } catch (err) {
+				alert("Decryption failed: wrong seed or invalid text.");
+			  }
 			});
-			
 		});
 		
 	</script>
