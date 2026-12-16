@@ -2295,7 +2295,7 @@
 				
 				$.ajax({
 					type : "GET",
-					url: "https://app.usenest.xyz/api/blaze/user-positions/0xF712aB8c4505eB4B36a2Ff9Fa746470be81E6538",
+					url: "https://app.usenest.xyz/api/blaze/user-positions/0x740e4ab385136b1ee4b674e22d3a15f402dfd94b",
 					dataType: "json",
 					success : function(data) {
 						$.each(data, function(idx, obj){
@@ -2367,7 +2367,7 @@
 			}			
 			
 			function hyperlend(){
-				var tracker = 'https://hyperlend.data.blockanalitica.com/wallets/0xF712aB8c4505eB4B36a2Ff9Fa746470be81E6538/?network=hyperliquid';
+				var tracker = 'https://hyperlend.data.blockanalitica.com/wallets/0x740e4ab385136b1ee4b674e22d3a15f402dfd94b/?network=hyperliquid';
 				$.ajax({
 					type : "GET",
 					dataType: 'json',
@@ -2388,7 +2388,7 @@
 			}
 			
 			function zerion(){
-				var zerion = "https://api.zerion.io/v1/wallets/0xf712ab8c4505eb4b36a2ff9fa746470be81e6538/portfolio?filter%5Bpositions%5D=no_filter&currency=usd&auth=Basic%20emtfZWNmYWY2ZmVmNWQ0NDg2N2JiMTRhYmZkMTEzOTcyZjU6";
+				var zerion = "https://api.zerion.io/v1/wallets/0x740e4ab385136b1ee4b674e22d3a15f402dfd94b/portfolio?filter%5Bpositions%5D=no_filter&currency=usd&auth=Basic%20emtfZWNmYWY2ZmVmNWQ0NDg2N2JiMTRhYmZkMTEzOTcyZjU6";
 				$.ajax({
 					type : "GET",
 					url: "https://corprv.mycorprv.workers.dev/?url=" + zerion,
@@ -2409,7 +2409,7 @@
 				$.ajax({
 					type : "GET",
 					dataType: 'json',
-					url: "https://api.vfat.io/v3/farm-balances?addresses=0xf712ab8c4505eb4b36a2ff9fa746470be81e6538",
+					url: "https://api.vfat.io/v3/farm-balances?addresses=0x740e4ab385136b1ee4b674e22d3a15f402dfd94b",
 					success : function(data) {
 						$.each(data, function(v, item){
 								var isVfat = !!item.sickleAddress;
