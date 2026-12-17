@@ -2391,7 +2391,7 @@
 				var zerion = "https://api.zerion.io/v1/wallets/0x740e4ab385136b1ee4b674e22d3a15f402dfd94b/portfolio?filter%5Bpositions%5D=no_filter&currency=usd";
 				$.ajax({
 					type : "GET",
-					url: "https://corprv.mycorprv.workers.dev/?url=" + zerion,
+					url: "https://corprv.mycorprv.workers.dev/?url=" + zerion + "&relay=true",
 					dataType: "json",
 					success : function(data) {
 						const bal = Math.round(data.data.attributes.total.positions *100)/100;
